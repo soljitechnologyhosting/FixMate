@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Expert home appliance repair services across India. Washing machine, AC, refrigerator, geyser & more. Fast, affordable, doorstep service." />
+  <meta name="keywords" content="appliance repair India, washing machine repair, AC repair, refrigerator repair, geyser repair, home appliance service" />
+  <meta property="og:title" content="FixMate – Home Appliance Repair Services India" />
+  <meta property="og:description" content="Expert repair for AC, Washing Machine, Fridge, Geyser & more. Pan-India service. Book now!" />
+  <title>FixMate – Home Appliance Repair Services India</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --bg2: #0e1628;
+      --surface: #141c35;
+      --surface2: #1a2444;
+      --accent: #ff5a1f;
+      --accent2: #ff8c42;
+      --teal: #00c2b8;
+      --white: #f0f4ff;
+      --muted: #8a9bc4;
+      --border: rgba(255,255,255,0.07);
+      --radius: 16px;
+      --shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 5%;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--accent); color: #fff;
+      padding: 9px 22px; border-radius: 50px;
+      text-decoration: none; font-weight: 600; font-size: .88rem;
+      transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all .3s;
+    }
+    .mobile-menu {
+      display: none; flex-direction: column;
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 5%; gap: 16px; z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--muted); text-decoration: none;
+      font-size: 1rem; font-weight: 500;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 40%, rgba(255,90,31,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 20% 70%, rgba(0,194,184,0.08) 0%, transparent 70%),
+        linear-gradient(135deg, #0a0f1e 0%, #0e1628 100%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,90,31,0.12);
+      border: 1px solid rgba(255,90,31,0.3);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: .82rem; font-weight: 500; color: var(--accent2);
+      margin-bottom: 24px;
+    }
+    .hero-badge i { font-size: .7rem; }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.05rem; color: var(--muted);
+      margin-bottom: 36px; max-width: 520px; line-height: 1.75;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; padding: 14px 30px; border-radius: 50px;
+      text-decoration: none; font-weight: 600; font-size: .95rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 24px rgba(255,90,31,0.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,90,31,0.45); }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      padding: 14px 28px; border-radius: 50px;
+      border: 1px solid var(--border);
+      text-decoration: none; font-weight: 500; font-size: .95rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(255,90,31,0.06); }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 56px; flex-wrap: wrap;
+    }
+    .stat { }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem; font-weight: 800; color: var(--white);
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+
+    .hero-visual {
+      position: absolute; right: 4%; top: 50%;
+      transform: translateY(-50%);
+      width: clamp(280px, 40vw, 480px);
+      z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .appliance-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px; text-align: center;
+      transition: transform .3s, border-color .3s;
+      animation: float 3s ease-in-out infinite;
+    }
+    .appliance-card:nth-child(2) { animation-delay: .5s; }
+    .appliance-card:nth-child(3) { animation-delay: 1s; }
+    .appliance-card:nth-child(4) { animation-delay: 1.5s; }
+    .appliance-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .appliance-card i { font-size: 2rem; color: var(--teal); margin-bottom: 10px; }
+    .appliance-card p { font-size: .8rem; color: var(--muted); font-weight: 500; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 5%; }
+    .section-label {
+      display: inline-block;
+      font-size: .78rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 800; line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub { color: var(--muted); max-width: 540px; font-size: .97rem; line-height: 1.75; }
+    .section-head { margin-bottom: 52px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-sub { margin: 0 auto; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg2); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 40px rgba(255,90,31,0.12);
+    }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,90,31,0.15), rgba(0,194,184,0.1));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; font-size: 1.4rem; color: var(--teal);
+    }
+    .service-card h3 {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .service-card p { font-size: .83rem; color: var(--muted); line-height: 1.65; }
+    .service-tag {
+      display: inline-block; margin-top: 14px;
+      font-size: .72rem; padding: 4px 10px; border-radius: 50px;
+      background: rgba(0,194,184,0.1); color: var(--teal);
+      font-weight: 500;
+    }
+
+    /* ── HOW IT WORKS ── */
+    #how { background: var(--bg); }
+    .steps { display: flex; gap: 0; position: relative; flex-wrap: wrap; }
+    .steps::before {
+      content: '';
+      position: absolute; top: 36px; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      opacity: .3;
+    }
+    .step {
+      flex: 1; min-width: 180px; text-align: center; padding: 0 20px;
+      position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+      color: var(--accent);
+    }
+    .step h3 {
+      font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step p { font-size: .82rem; color: var(--muted); }
+
+    /* ── WHY US ── */
+    #why { background: var(--bg2); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;
+    }
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: border-color .3s;
+    }
+    .why-card:hover { border-color: var(--teal); }
+    .why-card i { font-size: 1.6rem; color: var(--teal); margin-bottom: 14px; }
+    .why-card h3 {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .why-card p { font-size: .83rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── COVERAGE ── */
+    #coverage { background: var(--bg); }
+    .coverage-content { display: flex; gap: 60px; align-items: center; flex-wrap: wrap; }
+    .coverage-text { flex: 1; min-width: 280px; }
+    .coverage-cities {
+      flex: 1; min-width: 280px;
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .city-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 50px;
+      font-size: .82rem; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+      transition: border-color .2s, color .2s;
+    }
+    .city-tag:hover { border-color: var(--accent); color: var(--white); }
+    .city-tag i { font-size: .65rem; color: var(--accent); }
+
+    /* ── TESTIMONIALS ── */
+    #reviews { background: var(--bg2); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+    .stars { color: #ffd166; font-size: .9rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-card p { font-size: .87rem; color: var(--muted); line-height: 1.7; font-style: italic; margin-bottom: 18px; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem;
+    }
+    .reviewer-name { font-weight: 600; font-size: .88rem; }
+    .reviewer-loc { font-size: .75rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-wrap { display: flex; gap: 60px; flex-wrap: wrap; }
+    .contact-info { flex: 1; min-width: 260px; }
+    .contact-info h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800; margin-bottom: 16px;
+    }
+    .contact-info p { color: var(--muted); line-height: 1.75; margin-bottom: 32px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal); font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-item-text { }
+    .contact-item-label { font-size: .75rem; color: var(--muted); margin-bottom: 2px; }
+    .contact-item-val { font-weight: 600; font-size: .93rem; }
+    .contact-item-val a { color: var(--white); text-decoration: none; }
+    .contact-item-val a:hover { color: var(--accent); }
+
+    .contact-form { flex: 1.4; min-width: 280px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: .8rem; font-weight: 500;
+      color: var(--muted); margin-bottom: 7px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group select option { background: var(--surface); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; border: none; border-radius: 50px;
+      padding: 15px; font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 24px rgba(255,90,31,0.3);
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,90,31,0.45); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-brand p { color: var(--muted); font-size: .85rem; line-height: 1.75; margin: 14px 0 20px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); text-decoration: none; font-size: .9rem;
+      transition: border-color .2s, color .2s;
+    }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: .92rem; margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: var(--muted); text-decoration: none; font-size: .83rem;
+      transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px; text-align: center;
+      color: var(--muted); font-size: .8rem;
+    }
+
+    /* ── FLOATING BUTTONS ── */
+    .floating-btns {
+      position: fixed; bottom: 28px; right: 20px;
+      display: flex; flex-direction: column; gap: 12px;
+      z-index: 9000;
+    }
+    .float-btn {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: #fff; text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      transition: transform .2s, box-shadow .2s;
+      position: relative;
+    }
+    .float-btn:hover { transform: scale(1.12); box-shadow: 0 10px 28px rgba(0,0,0,0.45); }
+    .float-btn.whatsapp { background: #25d366; }
+    .float-btn.call { background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+    .float-tooltip {
+      position: absolute; right: 68px; top: 50%; transform: translateY(-50%);
+      background: rgba(10,15,30,0.95);
+      border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px;
+      font-size: .78rem; font-weight: 500; white-space: nowrap;
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s;
+    }
+    .float-btn:hover .float-tooltip { opacity: 1; }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-visual { display: none; }
+      .hero-content { max-width: 100%; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 14px 4%; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 60px 4%; }
+      .steps::before { display: none; }
+      .step { flex: 0 0 100%; padding: 0; margin-bottom: 32px; text-align: left; }
+      .step-num { margin: 0 0 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 100px; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-secondary { justify-content: center; }
+    }
+
+    /* ── SCROLL TOP ── */
+    .scroll-top {
+      position: fixed; bottom: 28px; left: 20px;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface2); border: 1px solid var(--border);
+      color: var(--white); font-size: .9rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 9000;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .2s;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+    /* notice banner */
+    .notice {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      text-align: center; padding: 10px;
+      font-size: .82rem; font-weight: 500; color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Notice Banner -->
+<div class="notice">
+  🔧 Same-day service available in 50+ cities across India &nbsp;|&nbsp; Call now: <a href="tel:9646884773" style="color:#fff;font-weight:700;">9646884773</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Fix<span>Mate</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#coverage">Coverage</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Repair</a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#how" onclick="closeMobile()">How It Works</a>
+  <a href="#why" onclick="closeMobile()">Why Us</a>
+  <a href="#coverage" onclick="closeMobile()">Coverage</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="tel:9646884773" style="color:var(--accent);font-weight:700;">📞 Call: 9646884773</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-circle"></i> Pan-India Home Appliance Repair</div>
+    <h1>Fix Any Appliance, <br><span class="highlight">Right at Your Door</span></h1>
+    <p>Professional repair services for AC, Washing Machine, Refrigerator, Geyser & all home appliances. Fast turnaround, genuine parts, certified technicians across India.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><i class="fas fa-calendar-check"></i> Book a Repair</a>
+      <a href="tel:9646884773" class="btn-secondary"><i class="fas fa-phone"></i> Call Now</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10K<span>+</span></div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9<span>★</span></div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24<span>h</span></div>
+        <div class="stat-label">Response Time</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="appliance-card"><i class="fas fa-snowflake"></i><p>Air Conditioner</p></div>
+    <div class="appliance-card"><i class="fas fa-jug-water"></i><p>Washing Machine</p></div>
+    <div class="appliance-card"><i class="fas fa-temperature-low"></i><p>Refrigerator</p></div>
+    <div class="appliance-card"><i class="fas fa-fire"></i><p>Geyser</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head center fade-up">
+    <div class="section-label">What We Fix</div>
+    <h2 class="section-title">Repair Services We Offer</h2>
+    <p class="section-sub">Comprehensive repair & maintenance for all major home appliances by trained and certified technicians.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-snowflake"></i></div>
+      <h3>Air Conditioner</h3>
+      <p>Gas refilling, coil cleaning, compressor repair, PCB issues, remote fix & annual maintenance for all AC brands.</p>
+      <span class="service-tag">All Brands</span>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-jug-water"></i></div>
+      <h3>Washing Machine</h3>
+      <p>Motor repair, drum issues, no-spin, leaking, error codes, PCB replacement for top-load & front-load machines.</p>
+      <span class="service-tag">All Types</span>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-temperature-low"></i></div>
+      <h3>Refrigerator</h3>
+      <p>Cooling problems, compressor repair, gas charging, defrost issues, door seal & thermostat replacement.</p>
+      <span class="service-tag">Single/Double Door</span>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-fire"></i></div>
+      <h3>Geyser / Water Heater</h3>
+      <p>No hot water, thermostat issues, leakage, element replacement, installation & safety valve checks.</p>
+      <span class="service-tag">Gas & Electric</span>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-tv"></i></div>
+      <h3>Microwave Oven</h3>
+      <p>No heating, turntable issues, door latch problems, magnetron & control board repair for all models.</p>
+      <span class="service-tag">All Models</span>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-plug"></i></div>
+      <h3>RO / Water Purifier</h3>
+      <p>Filter replacement, pump repair, low water flow, TDS issues & complete servicing for all RO brands.</p>
+      <span class="service-tag">All Brands</span>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-fan"></i></div>
+      <h3>Chimney & Fan</h3>
+      <p>Motor issues, suction problems, noise, oil collector cleaning & filter replacement for kitchen chimneys.</p>
+      <span class="service-tag">All Types</span>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon"><i class="fas fa-tools"></i></div>
+      <h3>Other Appliances</h3>
+      <p>Induction cooktops, dishwashers, air purifiers, iron box & any other home appliances on request.</p>
+      <span class="service-tag">On Request</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-head center fade-up">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Book a repair in 3 simple steps and get your appliance fixed the same day.</p>
+  </div>
+  <div class="steps">
+    <div class="step fade-up">
+      <div class="step-num">1</div>
+      <h3>Book Online or Call</h3>
+      <p>Fill the booking form or call/WhatsApp us at 9646884773. Tell us your appliance & issue.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">2</div>
+      <h3>Technician Assigned</h3>
+      <p>We assign the nearest certified technician and confirm your appointment within minutes.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">3</div>
+      <h3>Doorstep Diagnosis</h3>
+      <p>Our expert visits, diagnoses the problem & gives a free quote before starting any repair.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">4</div>
+      <h3>Fixed & Guaranteed</h3>
+      <p>We repair on the spot using genuine parts. All repairs come with a 30-day service warranty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-head center fade-up">
+    <div class="section-label">Our Promise</div>
+    <h2 class="section-title">Why Choose FixMate?</h2>
+    <p class="section-sub">We're not just another repair service — we're your long-term home appliance partner.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <i class="fas fa-certificate"></i>
+      <h3>Certified Technicians</h3>
+      <p>All our technicians are background-verified and trained on major appliance brands.</p>
+    </div>
+    <div class="why-card fade-up">
+      <i class="fas fa-shield-halved"></i>
+      <h3>30-Day Warranty</h3>
+      <p>Every repair comes with a free 30-day service warranty. We stand behind our work.</p>
+    </div>
+    <div class="why-card fade-up">
+      <i class="fas fa-rupee-sign"></i>
+      <h3>Transparent Pricing</h3>
+      <p>No hidden charges. Get a clear quote before we start. Pay only when you're satisfied.</p>
+    </div>
+    <div class="why-card fade-up">
+      <i class="fas fa-clock"></i>
+      <h3>Same-Day Service</h3>
+      <p>Book before noon and get same-day repair in most serviceable areas across India.</p>
+    </div>
+    <div class="why-card fade-up">
+      <i class="fas fa-wrench"></i>
+      <h3>Genuine Spare Parts</h3>
+      <p>We use only genuine or OEM-grade parts for repairs to ensure longevity.</p>
+    </div>
+    <div class="why-card fade-up">
+      <i class="fas fa-headset"></i>
+      <h3>24/7 Support</h3>
+      <p>Our customer support is available round the clock via call and WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section id="coverage">
+  <div class="coverage-content">
+    <div class="coverage-text fade-up">
+      <div class="section-label">Pan-India Reach</div>
+      <h2 class="section-title">Serving Across India</h2>
+      <p class="section-sub" style="margin-bottom:24px;">From metros to tier-2 cities, our network of trained technicians ensures you never wait long for a repair. New cities added every month.</p>
+      <a href="#contact" class="btn-primary" style="display:inline-flex;"><i class="fas fa-map-marker-alt"></i> Book in Your City</a>
+    </div>
+    <div class="coverage-cities fade-up">
+      <div class="city-tag"><i class="fas fa-circle"></i> Delhi NCR</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Mumbai</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Bengaluru</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Hyderabad</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Chennai</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Kolkata</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Pune</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Ahmedabad</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Jaipur</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Chandigarh</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Lucknow</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Surat</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Indore</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Nagpur</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Bhopal</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Patna</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> Kochi</div>
+      <div class="city-tag"><i class="fas fa-circle"></i> + More Cities</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-head center fade-up">
+    <div class="section-label">Customer Love</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-sub">Thousands of happy homes across India trust FixMate for their appliance repairs.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p>"My AC stopped cooling in peak summer. FixMate sent a technician within 2 hours. Gas was refilled and the AC was working perfectly. Excellent service!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">RK</div>
+        <div>
+          <div class="reviewer-name">Rajesh Kumar</div>
+          <div class="reviewer-loc">Delhi NCR</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p>"Washing machine drum was making a loud noise. The technician arrived on time, diagnosed it, and fixed the drum bearing issue the same day. Great pricing too!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">PM</div>
+        <div>
+          <div class="reviewer-name">Priya Mehta</div>
+          <div class="reviewer-loc">Pune</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p>"Fridge was not cooling for 2 days. Booked via WhatsApp, technician visited in 3 hours, compressor issue was fixed with genuine parts. Highly recommend!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AS</div>
+        <div>
+          <div class="reviewer-name">Aman Sharma</div>
+          <div class="reviewer-loc">Bengaluru</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★☆</div>
+      <p>"Geyser was leaking and the element needed replacement. Transparent pricing, no hidden costs, and the repair came with a 30-day warranty. Very professional!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SV</div>
+        <div>
+          <div class="reviewer-name">Sunita Verma</div>
+          <div class="reviewer-loc">Mumbai</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p>"Booked online for RO filter replacement. Clean, quick service, and the technician even checked all other filters without extra charge. Will use again!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">NK</div>
+        <div>
+          <div class="reviewer-name">Nikhil Kapoor</div>
+          <div class="reviewer-loc">Hyderabad</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p>"Called them on a Sunday for my microwave that stopped heating. They actually came! Fixed within an hour. Outstanding commitment to customer service."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">DT</div>
+        <div>
+          <div class="reviewer-name">Deepika Thakur</div>
+          <div class="reviewer-loc">Chandigarh</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info fade-up">
+      <div class="section-label">Get In Touch</div>
+      <h2>Book Your Appliance Repair Today</h2>
+      <p>Fill the form and we'll send a WhatsApp confirmation instantly. Our team will reach you within 30 minutes.</p>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Call / WhatsApp</div>
+          <div class="contact-item-val"><a href="tel:9646884773">+91 9646884773</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">WhatsApp Chat</div>
+          <div class="contact-item-val"><a href="https://wa.me/919646884773" target="_blank">Chat on WhatsApp</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Working Hours</div>
+          <div class="contact-item-val">Mon – Sun, 8:00 AM – 9:00 PM</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Coverage</div>
+          <div class="contact-item-val">Pan-India – 50+ Cities</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="fname" placeholder="Ramesh Kumar" required />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" id="fphone" placeholder="+91 9XXXXXXXXX" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>City / Area *</label>
+        <input type="text" id="fcity" placeholder="e.g. Delhi, Pune, Bengaluru" required />
+      </div>
+      <div class="form-group">
+        <label>Appliance Type *</label>
+        <select id="fappliance">
+          <option value="">Select appliance…</option>
+          <option>Air Conditioner (AC)</option>
+          <option>Washing Machine</option>
+          <option>Refrigerator / Fridge</option>
+          <option>Geyser / Water Heater</option>
+          <option>Microwave / Oven</option>
+          <option>RO / Water Purifier</option>
+          <option>Chimney / Fan</option>
+          <option>Other Appliance</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Brand (optional)</label>
+          <input type="text" id="fbrand" placeholder="e.g. LG, Samsung, Whirlpool" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select id="ftime">
+            <option value="">Any time</option>
+            <option>Morning (8AM–12PM)</option>
+            <option>Afternoon (12PM–4PM)</option>
+            <option>Evening (4PM–9PM)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Describe the Problem</label>
+        <textarea id="fmessage" placeholder="e.g. AC not cooling, washing machine not spinning, fridge making noise…"></textarea>
+      </div>
+      <button class="btn-submit" onclick="sendWhatsApp()">
+        <i class="fab fa-whatsapp"></i> Send Booking via WhatsApp
+      </button>
+      <p style="font-size:.75rem;color:var(--muted);margin-top:12px;text-align:center;">
+        Clicking the button will open WhatsApp with your booking details pre-filled. No app? We'll call you back within 30 mins.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Fix<span>Mate</span></a>
+      <p>India's trusted home appliance repair service. Certified technicians, genuine parts, and doorstep service across 50+ cities.</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/919646884773" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:9646884773" class="social-btn"><i class="fas fa-phone"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Air Conditioner</a></li>
+        <li><a href="#services">Washing Machine</a></li>
+        <li><a href="#services">Refrigerator</a></li>
+        <li><a href="#services">Geyser</a></li>
+        <li><a href="#services">Microwave</a></li>
+        <li><a href="#services">RO Purifier</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#why">Why FixMate</a></li>
+        <li><a href="#coverage">City Coverage</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Book Repair</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:9646884773">📞 9646884773</a></li>
+        <li><a href="https://wa.me/919646884773" target="_blank">💬 WhatsApp Us</a></li>
+        <li><a href="#">🕐 8AM – 9PM Daily</a></li>
+        <li><a href="#coverage">📍 50+ Cities</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FixMate. All rights reserved. &nbsp;|&nbsp; Home Appliance Repair Services Across India</p>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-btns">
+  <a href="https://wa.me/919646884773" target="_blank" class="float-btn whatsapp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="float-tooltip">WhatsApp Us</span>
+  </a>
+  <a href="tel:9646884773" class="float-btn call">
+    <i class="fas fa-phone"></i>
+    <span class="float-tooltip">Call Now</span>
+  </a>
+</div>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  ham.addEventListener('click', () => menu.classList.toggle('open'));
+  function closeMobile() { menu.classList.remove('open'); }
+
+  // Scroll top
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // WhatsApp form submit
+  function sendWhatsApp() {
+    const name     = document.getElementById('fname').value.trim();
+    const phone    = document.getElementById('fphone').value.trim();
+    const city     = document.getElementById('fcity').value.trim();
+    const appliance= document.getElementById('fappliance').value;
+    const brand    = document.getElementById('fbrand').value.trim();
+    const time     = document.getElementById('ftime').value;
+    const message  = document.getElementById('fmessage').value.trim();
+
+    if (!name || !phone || !city || !appliance) {
+      alert('Please fill in Name, Phone, City & Appliance Type to proceed.');
+      return;
+    }
+
+    const text =
+      `🔧 *New Repair Booking – FixMate*\n\n` +
+      `👤 *Name:* ${name}\n` +
+      `📞 *Phone:* ${phone}\n` +
+      `📍 *City:* ${city}\n` +
+      `🏠 *Appliance:* ${appliance}\n` +
+      (brand    ? `🏷️ *Brand:* ${brand}\n` : '') +
+      (time     ? `⏰ *Preferred Time:* ${time}\n` : '') +
+      (message  ? `\n📝 *Problem:*\n${message}` : '') +
+      `\n\n✅ Please confirm my booking. Thank you!`;
+
+    const encoded = encodeURIComponent(text);
+    window.open(`https://wa.me/919646884773?text=${encoded}`, '_blank');
+  }
+</script>
+</body>
+</html>
